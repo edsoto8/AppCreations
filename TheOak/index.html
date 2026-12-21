@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>The Oak</title>
+    <meta name="claude:search" content="An interactive 3D oak tree standing on a grassy rise. Drag to orbit it, scroll or pinch to zoom, and switch between spring, summer, autumn and winter. The leaves, light, grass and sky change while the tree keeps its shape. A calm, full-screen nature scene, like a virtual tree viewer or ambient landscape." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#4c86b4" />
+  </head>
+  <body>
+    <canvas id="view" tabindex="0" role="application" aria-label="A mature oak tree in a quiet field" aria-describedby="keys"></canvas>
+    <p id="keys" class="unseen">Use the arrow keys to orbit, plus and minus to zoom, and Home to reset the view.</p>
+
+    <header><h1>The Oak</h1></header>
+    <p id="loading">Growing the oak…</p>
+
+    <section id="fallback" hidden>
+      <canvas id="drawing" role="img" aria-label="Drawing of the oak in the chosen season"></canvas>
+      <div>
+        <p>This browser can’t show the oak in 3D, because WebGL is turned off or unavailable. Here is a drawing of the same tree. You can still take it through the seasons.</p>
+        <p id="season-note"></p>
+      </div>
+    </section>
+
+    <div id="dock">
+      <p id="hint"></p>
+      <div id="controls" role="group" aria-label="Tree controls">
+        <fieldset id="seasons">
+          <legend class="unseen">Season</legend>
+        </fieldset>
+        <div id="actions">
+          <button id="motion" type="button"></button>
+          <button id="reset" type="button">Reset view</button>
+        </div>
+      </div>
+    </div>
+    <p id="status" class="unseen" role="status"></p>
+    <noscript><p class="plain">The Oak is drawn by your browser, so it needs JavaScript. Turn it on and reload to see the tree.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

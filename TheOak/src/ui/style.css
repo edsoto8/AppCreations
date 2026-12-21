@@ -1,0 +1,153 @@
+@font-face {
+  font-family: 'Alegreya';
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/alegreya/files/alegreya-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Alegreya Sans';
+  font-weight: 500;
+  font-display: swap;
+  src: url('@fontsource/alegreya-sans/files/alegreya-sans-latin-500-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --ivory: #fbf3df;
+  --surface: rgb(29 26 19 / 0.78);
+  --lit: rgb(251 243 223 / 0.16);
+  --gap: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #4a6276;
+  color: var(--ivory);
+  font: 500 17px/1.4 'Alegreya Sans', 'Gill Sans', 'Trebuchet MS', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+#view.ready { opacity: 1; }
+#view.grabbing { cursor: grabbing; }
+#view:focus-visible { box-shadow: inset 0 0 0 3px var(--ivory); }
+/* The canvas paints over its own inset shadow, so the ring is drawn above it. */
+#view:focus-visible ~ header::after {
+  content: '';
+  position: fixed;
+  inset: 4px;
+  border: 2px solid var(--ivory);
+  border-radius: 6px;
+}
+
+header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  padding: calc(max(16px, env(safe-area-inset-top, 0px)) + 2px) var(--gap) 56px;
+  background: linear-gradient(rgb(26 44 58 / 0.38), rgb(26 44 58 / 0));
+  pointer-events: none;
+}
+h1 { margin: 0; font: 500 32px/1.05 'Alegreya', Georgia, serif; text-shadow: 0 1px 12px rgb(20 26 28 / 0.45); }
+
+#loading { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; pointer-events: none; }
+
+#dock {
+  position: fixed;
+  inset: auto 0 0 0;
+  padding: 0 var(--gap) max(16px, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+#hint {
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: var(--surface);
+  font-size: 15px;
+  transition: opacity 0.6s ease;
+}
+#hint.done { opacity: 0; }
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--surface);
+  pointer-events: auto;
+}
+fieldset { display: flex; border: 0; margin: 0; padding: 0; }
+#actions { display: flex; padding-left: 6px; border-left: 1px solid var(--lit); }
+
+#seasons label { position: relative; flex: 1; }
+#seasons input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#seasons span, button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 11px;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+#seasons input:checked + span { background: var(--ivory); color: #29241a; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+#motion { min-width: 122px; }
+@media (hover: hover) {
+  #seasons input:not(:checked):hover + span, button:hover { background: var(--lit); }
+}
+button:active { background: var(--lit); }
+#seasons input:focus-visible + span, button:focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+
+@media (max-width: 620px) {
+  h1 { font-size: 28px; }
+  #controls { flex-direction: column; align-items: stretch; gap: 0; width: 100%; max-width: 400px; padding: 5px; }
+  #seasons span { padding: 0 4px; }
+  #actions { padding: 0; border: 0; }
+  #actions button { flex: 1; min-width: 0; }
+}
+/* Short landscape phones: the hint moves up beside the title, clear of the roots. */
+@media (max-height: 460px) and (min-width: 621px) {
+  #hint { position: fixed; top: max(16px, env(safe-area-inset-top, 0px)); right: var(--gap); }
+  #controls { padding: 3px; }
+}
+
+#fallback {
+  position: fixed;
+  inset: 0;
+  padding: 72px var(--gap) 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  overflow: auto;
+  background: #26332f;
+}
+#fallback > div { max-width: 62ch; }
+#fallback p { margin: 0 0 10px; }
+#drawing { flex: 1 1 320px; min-height: 240px; width: 100%; max-width: 900px; }
+.plain { position: fixed; inset: 40% 16px auto; text-align: center; }
+.unseen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important; }
+}
